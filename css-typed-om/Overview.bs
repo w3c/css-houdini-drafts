@@ -18,7 +18,7 @@ Former Editor: Shane Stephens, shanestephens@google.com, w3cid 47691
 Former Editor: Naina Raisinghani, Google, nainar@google.com, w3cid 100915
 Repository: w3c/css-houdini-drafts
 Inline Github Issues: title
-Ignored Vars: percentHint, type, unit
+Ignored Vars: type, unit
 Ignored Terms: Drawable, paint image definition, list-valued property, list-valued property iteration, parse a CSSStyleValue, values to iterate over, CSS, PseudoElement, style, reify a url, reify an image, reify a position
 Markup Shorthands: markdown yes
 </pre>
@@ -1533,7 +1533,7 @@ The following are the arithmetic operations you can perform on dimensions:
             set |result|[|baseType|] to |power|.
 
     3. If the [=percent hint=] of |this| is not null,
-        1. Set |result|[|percentHint|] to the [=percent hint=] of |this|.
+        1. Set |result|["percentHint"] to the [=percent hint=] of |this|.
 
     4. Return |result|.
 </div>
