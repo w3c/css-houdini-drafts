@@ -1504,9 +1504,9 @@ The following are the arithmetic operations you can perform on dimensions:
             2. If |value unit| is a [=compatible unit=] with |unit|,
                 then:
 
-                1. [=convert a CSSUnitValue|Convert=] |value| to |unit|.
+                1. Let |converted value| be the result of [=convert a CSSUnitValue|converting=] |value| to |unit|.
                 2. Increment |temp|’s {{CSSUnitValue/value}} internal slot
-                    by the value of |value|’s {{CSSUnitValue/value}} internal slot.
+                    by the value of |converted value|’s {{CSSUnitValue/value}} internal slot.
                 3. [=list/Remove=] |value| from |values|.
 
         3. [=list/Append=] |temp| to |result|.
@@ -2127,7 +2127,7 @@ are represented as {{CSSUnitValue}}s.
         is set to |unit|,
         and whose {{CSSUnitValue/value}} internal slot
         is set to |old value| multiplied by
-        the conversation ratio between |old unit| and |unit|.
+        the conversion ratio between |old unit| and |unit|.
 </div>
 
 
