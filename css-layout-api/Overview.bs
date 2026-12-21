@@ -930,8 +930,8 @@ registerLayout('intrinsic-sizes-example', class {
       childrenSizes[0].minContentSize; // 400, (380+10+10) child has a fixed size.
       childrenSizes[0].maxContentSize; // 400, (380+10+10) child has a fixed size.
 
-      childrenSizes[1].minContentSize; // 100, size of "XXXX".
-      childrenSizes[1].maxContentSize; // 200, size of "XXX XXXX".
+      childrenSizes[1].minContentSize; // 110, (100+5+5) width of "XXXX" plus borders.
+      childrenSizes[1].maxContentSize; // 210, (200+5+5) width of "XXX XXXX" plus borders.
     }
 
     layout() {}
