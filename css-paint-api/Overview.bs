@@ -755,7 +755,7 @@ registerPaint('circle', class {
   paint(ctx, geom, properties) {
     // Change the fill color.
     const color = properties.get('--circle-color');
-    ctx.fillStyle = color.cssText;
+    ctx.fillStyle = color.toString();
 
     // Determine the center point and radius.
     const x = geom.width / 2;
@@ -861,7 +861,7 @@ registerPaint('arc', class {
   }
 
   paint(ctx, geom, _, args) {
-    ctx.strokeStyle = args[0].cssText;
+    ctx.strokeStyle = args[0].toString();
 
     // Determine the center point.
     const x = geom.width / 2;
@@ -898,11 +898,11 @@ registerPaint('arc', class {
   }
 
   convertLength(length) {
-    switch (length.type) {
+    switch (length.unit) {
       case 'px':
         return length.value;
       default:
-        throw Error(`Unkown length type: ${length.type}`);
+        throw Error(`Unknown length unit: ${length.unit}`);
     }
   }
 });
