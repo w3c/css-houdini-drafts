@@ -5693,8 +5693,9 @@ while CSS <<transform-function>> values become {{CSSTransformComponent}}s.
         ::
             1. Return a new {{CSSScale}} object,
                 whose {{CSSScale/x}}, {{CSSScale/y}}, and {{CSSScale/z}} internal slots
-                are set to the specified x/y/z scales,
-                or to ''1'' if not specified in |func|
+                are set to the corresponding x/y/z scales,
+                using the first argument for the omitted y scale of a single-argument ''scale()''
+                and ''1'' for all other omitted scales,
                 and whose {{CSSTransformComponent/is2D}} internal slot
                 is `true` if |func| is ''scale()'', ''scaleX()'', or ''scaleY()'',
                 and `false` otherwise.
