@@ -1064,9 +1064,9 @@ Here we use Animation Worklet to create animation with a custom spring timing.
 
 <div id='target'></div>
 
-<script>
+<script type="module">
 await CSS.animationWorklet.addModule('spring-animator.js');
-targetEl = document.getElementById('target');
+const targetEl = document.getElementById('target');
 
 const effect = new KeyframeEffect(
   targetEl,
@@ -1089,7 +1089,7 @@ registerAnimator('spring', class SpringAnimator {
   animate(currentTime, effect) {
     let delta = this.timing(currentTime);
     // scale this by target duration
-    delta = delta * (effect.getTimings().duration / 2);
+    delta = delta * (effect.getTiming().duration / 2);
     effect.localTime = delta;
     // TODO: Provide a method for animate to mark animation as finished once
     // spring simulation is complete, e.g., this.finish()
@@ -1138,7 +1138,7 @@ movement based on the velocity and acceleration of the scrolling.
 </div>
 
 // In document scope.
-<script>
+<script type="module">
 const headerEl = document.getElementById('header');
 const avatarEl = document.getElementById('avatar');
 const scrollingContainerEl = document.getElementById('scrollingContainer');
@@ -1237,7 +1237,7 @@ A simple parallax background example.
   <div id="fast" class="parallax"></div>
 </div>
 
-<script>
+<script type="module">
 await CSS.animationWorklet.addModule('parallax-animator.js');
 
 const parallaxSlowEl = document.getElementById('slow');
