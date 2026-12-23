@@ -1401,9 +1401,14 @@ The following are the arithmetic operations you can perform on dimensions:
 
         3. Return `true`.
 
-    4. Assert: |value1| and |value2| are both {{CSSMathNegate}}s or {{CSSMathInvert}}s.
+    4. If |value1| and |value2| are both {{CSSMathClamp}}s,
+        return whether their {{CSSMathClamp/lower}} internal slots are [=equal numeric value|equal numeric values=],
+        their {{CSSMathClamp/value}} internal slots are [=equal numeric value|equal numeric values=],
+        and their {{CSSMathClamp/upper}} internal slots are [=equal numeric value|equal numeric values=].
 
-    5. Return whether |value1|’s {{CSSMathNegate/value}}
+    5. Assert: |value1| and |value2| are both {{CSSMathNegate}}s or {{CSSMathInvert}}s.
+
+    6. Return whether |value1|’s {{CSSMathNegate/value}}
         and |value2|’s {{CSSMathNegate/value}}
         are [=equal numeric values=].
 </div>
