@@ -1003,7 +1003,7 @@ registerLayout('layout-constraints-example', class {
         // Calculate the available size.
         const availableInlineSize = constraints.fixedInlineSize - edges.inline;
         const availableBlockSize = constraints.fixedBlockSize ?
-            constraints.fixedBlockSize - edges.inline : null;
+            constraints.fixedBlockSize - edges.block : null;
 
         // Web developers should resolve any percentages against the percentage sizes.
         const value = constraints.percentageInlineSize * 0.5;
