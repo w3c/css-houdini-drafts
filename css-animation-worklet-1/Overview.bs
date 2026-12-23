@@ -281,7 +281,7 @@ animation logic. It consists of:
     :: A [=Function=] [=callback function=] type.
 
  -  : <dfn>state function</dfn>
-    :: A [=Function=] [=callback function=] type.
+    :: A [=Function=] [=callback function=], or undefined for a stateless animator.
 
  -  : <dfn for="animator definition">stateful flag</dfn>
     :: A boolean flag
@@ -336,9 +336,10 @@ following steps:
 
     8. Let |stateFuncValue| be the result of [=Get=](|prototype|, "state").
 
-    9. Let |stateFunc| be the result of [=converting=] |stateFuncValue| to the [=Function=]
-        [=callback function=] type, If an exception is thrown, set |stateful| to be <b>false</b>,
-        otherwise set |stateful| to be <b>true</b> and |stateFunc| to be undefined.
+    9. Let |stateFunc| be undefined and |stateful| be <b>false</b>.
+        Set |stateFunc| to the result of [=converting=] |stateFuncValue| to the [=Function=]
+        [=callback function=] type. If an exception is thrown, ignore it.
+        Otherwise, set |stateful| to <b>true</b>.
 
     10. Let |definition| be a new [=animator definition=] with:
 
