@@ -37,7 +37,7 @@ urlPrefix: https://heycam.github.io/webidl/; type: dfn;
     url: es-type-mapping; text: converting
 urlPrefix: https://html.spec.whatwg.org/#; type: dfn;
     url: run-the-animation-frame-callbacks; text: running the animation frame callbacks
-urlPrefix: http://w3c.github.io/html/infrastructure.html#; type: dfn;
+urlPrefix: https://html.spec.whatwg.org/multipage/structured-data.html#; type: dfn;
     text: structuredserialize
     text: structureddeserialize
 urlPrefix: https://www.w3.org/TR/css3-transitions/#; type: dfn;
@@ -471,8 +471,7 @@ timeline. It consists of:
     :: The [=timeline=] of the corresponding [=worklet animation=].
 
  -  : <dfn>animator serialized options</dfn>
-    :: The serializable object representing the options to be used when constructing the animator
-        instance.
+    :: The serialized record of the options used when constructing the animator instance.
 
 A <dfn>stateful animator instance</dfn> is an [=animator instance=] whose corresponding
 definition is a [=stateful animator definition=].
@@ -501,9 +500,10 @@ the following steps:
 
     2. Let |animatorCtor| be the [=class constructor=] of |definition|.
 
-    3. Let |options| be [=StructuredDeserialize=](|serializedOptions|).
+    3. Let |targetRealm| be |workletGlobalScope|'s [=relevant realm=].
+        Let |options| be [=StructuredDeserialize=](|serializedOptions|, |targetRealm|).
 
-    4. Let |state| be [=StructuredDeserialize=](|serializedState|).
+    4. Let |state| be [=StructuredDeserialize=](|serializedState|, |targetRealm|).
 
     5. Let |animatorInstance| be the result of [=constructing=] |animatorCtor| with
         «|options|, |state|» as arguments. If an exception is thrown, rethrow the exception and
@@ -519,7 +519,7 @@ the following steps:
         - [=animator current time=] being unresolved
         - [=effect=] being |animatorEffect|
         - [=animator timeline=] being |timeline|
-        - [=animator serialized options=] being |options|
+        - [=animator serialized options=] being |serializedOptions|
 
     8. Add |animatorInstance| to |workletGlobalScope|'s [=animator instance set=].
 
@@ -641,9 +641,9 @@ given |animator|, |sourceWorkletGlobalScope|, |destinationWorkletGlobalScope|, t
      1. Run the procedure to [=create a new animator instance=] given:
         - The |animator|'s [=animator name=] as name.
         - The |animator|'s [=animator timeline=] as timeline.
-        - The |animator|'s [=effect=] as effect.
-        - The |animator|'s [=animator serialized options=] as options.
-        - The |serializedState| as state.
+        - The [=corresponding effect=] of |animator|'s [=effect=] as effect.
+        - The |animator|'s [=animator serialized options=] as serializedOptions.
+        - The |serializedState| as serializedState.
         - The |destinationWorkletGlobalScope| as workletGlobalScope.
 
 </div>
@@ -685,7 +685,7 @@ animation's output.
   - : <dfn>animation animator name</dfn>
     :: A string that identifies its [=animator definition=].
   - : <dfn>serialized options</dfn>
-    :: A serializable options object that is used whe constructing a new animator instance.
+    :: The serialized record of the options used when constructing a new animator instance.
   - : <dfn>corresponding animator instance</dfn>
     :: A [=Animator Instance=].
 
@@ -941,7 +941,8 @@ the user agent <em>must</em> run the following steps:
       * The |workletAnimation|'s [=animation animator name=] as name.
       * The |workletAnimation|'s [=timeline=] as timeline.
       * The |workletAnimation|'s [=animation effect=] as effect.
-      * The |workletAnimation|'s [=serialized options=] as options.
+      * The |workletAnimation|'s [=serialized options=] as serializedOptions.
+      * [=StructuredSerialize=](undefined) as serializedState.
       * The |workletGlobalScope| as workletGlobalScope.
   4. If the procedure was successful, set the resulting [=animator instance=] to be the
      [=corresponding animator instance=] of |workletAnimation|.
