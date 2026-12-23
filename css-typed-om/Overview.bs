@@ -1711,6 +1711,18 @@ The following are the arithmetic operations you can perform on dimensions:
 
                 4. Return the [=list/item=] of |args| whose sole [=list/item=] has the largest [=sum value/value=].
             </div>
+
+        : {{CSSMathClamp}}
+        ::
+            <div algorithm="sum value from CSSMathClamp">
+                1. Let |min| be a new {{CSSMathMin}} object whose {{CSSMathMin/values}} internal slot
+                    contains <var ignore>this</var>’s {{CSSMathClamp/value}} and {{CSSMathClamp/upper}} internal slots, in that order.
+
+                2. Let |max| be a new {{CSSMathMax}} object whose {{CSSMathMax/values}} internal slot
+                    contains <var ignore>this</var>’s {{CSSMathClamp/lower}} internal slot and |min|, in that order.
+
+                3. Return the result of [=creating a sum value=] from |max|.
+            </div>
     </dl>
 </div>
 
