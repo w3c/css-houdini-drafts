@@ -2345,7 +2345,8 @@ of all the "math" operations.
         : {{CSSMathMin}}
         : {{CSSMathMax}}
         :: The [=type=] is the result of [=adding=] the [=types=]
-            of each of the [=list/items=] in its {{CSSMathSum/values}} internal slot.
+            of each of the [=list/items=] in its {{CSSMathSum/values}}, {{CSSMathMin/values}},
+            or {{CSSMathMax/values}} internal slot, as appropriate.
 
         : {{CSSMathClamp}}
         :: The [=type=] is the result of [=adding=] the [=types=]
@@ -5442,8 +5443,8 @@ CSS <<number>>, <<percentage>>, and <<dimension>> values become {{CSSNumericValu
             treating each argument as if it were the contents of a ''calc()'' expression.
 
         2. Return a new {{CSSMathMin}} or {{CSSMathMax}} object, respectively,
-            with its {{CSSMathMin/values}} internal slot
-            set to |values|.
+            with its {{CSSMathMin/values}} or {{CSSMathMax/values}} internal slot
+            set to |values|, as appropriate.
 
     2. Assert: Otherwise, |num| is a ''calc()''.
 
@@ -5918,7 +5919,7 @@ length3.toString(); // "42px";
     2. If |this| is a {{CSSMathMin}} or {{CSSMathMax}}:
         1. Append "min(" or "max(" to |s|, as appropriate.
 
-        2. [=list/For each=] |arg| in |this|’s {{CSSMathMin/values}} internal slot,
+        2. [=list/For each=] |arg| in the corresponding {{CSSMathMin/values}} or {{CSSMathMax/values}} internal slot of |this|,
             serialize |arg| with |nested| and |paren-less| both true,
             and append the result to |s|,
             appending a ", " between successive values.
