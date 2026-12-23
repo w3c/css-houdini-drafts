@@ -2969,11 +2969,11 @@ This list is the object's [=values to iterate over=].
 
     2. If |options| was passed
         and has a {{CSSMatrixComponentOptions/is2D}} field,
-        set |this|’s {{CSSTransformValue/is2D}} internal slot
+        set |this|’s {{CSSTransformComponent/is2D}} internal slot
         to the value of that field.
 
     3. Otherwise,
-        set |this|’s {{CSSTransformValue/is2D}} internal slot
+        set |this|’s {{CSSTransformComponent/is2D}} internal slot
         to the value of |matrix|’s {{DOMMatrixReadOnly/is2D}} internal slot.
 
     4. Return |this|.
@@ -6033,7 +6033,7 @@ length3.toString(); // "42px";
 
     1. Let |s| initially be the empty [=string=].
 
-    2. If |this|’s {{CSSTransformValue/is2D}} internal slot is `false`:
+    2. If |this|’s {{CSSTransformComponent/is2D}} internal slot is `false`:
         1. Append "translate3d(" to |s|.
 
         2. Serialize |this|’s {{CSSTranslate/x}} internal slot,
@@ -6072,7 +6072,7 @@ length3.toString(); // "42px";
 
     1. Let |s| initially be the empty [=string=].
 
-    2. If |this|’s {{CSSTransformValue/is2D}} internal slot is `false`:
+    2. If |this|’s {{CSSTransformComponent/is2D}} internal slot is `false`:
         1. Append "rotate3d(" to |s|.
 
         2. Serialize |this|’s {{CSSRotate/x}} internal slot,
@@ -6111,7 +6111,7 @@ length3.toString(); // "42px";
 
     1. Let |s| initially be the empty [=string=].
 
-    2. If |this|’s {{CSSTransformValue/is2D}} internal slot is `false`:
+    2. If |this|’s {{CSSTransformComponent/is2D}} internal slot is `false`:
         1. Append "scale3d(" to |s|.
 
         2. Serialize |this|’s {{CSSScale/x}} internal slot,
