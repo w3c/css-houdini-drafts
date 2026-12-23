@@ -1389,13 +1389,17 @@ The following are the arithmetic operations you can perform on dimensions:
     3. If |value1| and |value2| are both
         {{CSSMathSum}}s, {{CSSMathProduct}}s, {{CSSMathMin}}s, or {{CSSMathMax}}s:
 
-        1. If |value1|’s {{CSSMathSum/values}} and |value2|s {{CSSMathSum/values}} internal slots
-            have different [=list/sizes=],
+        Let |args1| and |args2| be the lists in the corresponding
+        {{CSSMathSum/values}}, {{CSSMathProduct/values}}, {{CSSMathMin/values}},
+        or {{CSSMathMax/values}} internal slots of |value1| and |value2|,
+        respectively, according to their common interface.
+
+        1. If |args1| and |args2| have different [=list/sizes=],
             return `false`.
 
-        2. If any [=list/item=] in |value1|'s {{CSSMathSum/values}} internal slot
+        2. If any [=list/item=] in |args1|
             is not an [=equal numeric value=]
-            to the [=list/item=] in |value2|’s {{CSSMathSum/values}} internal slot
+            to the [=list/item=] in |args2|
             at the same index,
             return `false`.
 
