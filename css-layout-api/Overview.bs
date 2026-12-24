@@ -840,6 +840,7 @@ registerLayout('example-layout-fragment', class {
   async layout(children, edges, constraints, styleMap) {
 
     // You must perform layout to generate a fragment.
+    const child = children[0];
     const fragment = await child.layoutNextFragment({});
 
     // You can query the size of the fragment produced:
