@@ -6027,6 +6027,18 @@ length3.toString(); // "42px";
             append ")" to |s|,
 
         5. Return |s|.
+
+    7. Otherwise, if |this| is a {{CSSMathClamp}}:
+        1. Append "clamp(" to |s|.
+
+        2. [=list/For each=] |arg| in the [=list=] of |this|’s {{CSSMathClamp/lower}},
+            {{CSSMathClamp/value}}, and {{CSSMathClamp/upper}} internal slots, in that order,
+            serialize |arg| with |nested| and |paren-less| both true,
+            and append the result to |s|,
+            appending a ", " between successive values.
+
+        3. Append ")" to |s|
+            and return |s|.
 </div>
 
 {{CSSTransformValue}} and {{CSSTransformComponent}} Serialization {#transformvalue-serialization}
