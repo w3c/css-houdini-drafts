@@ -1515,7 +1515,10 @@ The following are the arithmetic operations you can perform on dimensions:
         [=throw=] a {{TypeError}}.
         <span class=note>|this| had units that you didn't ask for.</span>
 
-    7. Return a new {{CSSMathSum}} object
+    7. If the result of [=adding=] the [=types=] of all the [=list/items=] of |result| is failure,
+        [=throw=] a {{TypeError}}.
+
+    8. Return a new {{CSSMathSum}} object
         whose {{CSSMathSum/values}} internal slot
         is set to |result|.
 </div>
