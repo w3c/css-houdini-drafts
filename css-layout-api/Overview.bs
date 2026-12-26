@@ -1693,6 +1693,8 @@ the user agent must perform the following steps:
     1. Let |uniqueId| be |context|'s [=unique id=].
 
     2. Let |box| be the [=current layout's=] [=box=].
+        Let |sizingMode| be the value of <a for="document layout definition">layout options'</a>
+        {{LayoutOptions/sizing}} for |box|, as described in [[#interaction-sizing]].
 
     3. Let |breakTokenOptions| be |options|'s {{FragmentResultOptions/breakToken}}.
 
@@ -1717,14 +1719,14 @@ the user agent must perform the following steps:
 
             2. Let |blockSize| be the result of calculating |box|'s <b>border-box</b>
                 [=block size=] (relative to |box|'s writing mode) exactly like block containers do,
-                given |fragment|'s {{FragmentResultOptions/autoBlockSize}} as the "intrinsic
+                given |options|'s {{FragmentResultOptions/autoBlockSize}} as the "intrinsic
                 block size".
 
         - Otherwise (|sizingMode| is <code>"manual"</code>):
 
-            1. Let |inlineSize| be |fragment|'s {{FragmentResultOptions/inlineSize}}.
+            1. Let |inlineSize| be |options|'s {{FragmentResultOptions/inlineSize}}.
 
-            2. Let |blockSize| be |fragment|'s {{FragmentResultOptions/blockSize}}.
+            2. Let |blockSize| be |options|'s {{FragmentResultOptions/blockSize}}.
 
     7. Let |clonedData| be the result of invoking [=StructuredSerializeForStorage=] on |options|'s
         {{FragmentResultOptions/data}}.
