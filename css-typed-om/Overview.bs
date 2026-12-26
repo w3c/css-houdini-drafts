@@ -1425,12 +1425,15 @@ The following are the arithmetic operations you can perform on dimensions:
     3. If |sum| has more than one [=list/item=],
         [=throw=] a {{TypeError}}.
         Otherwise, let |item| be the result of [=create a CSSUnitValue from a sum value item|creating a CSSUnitValue=]
-        from the sole [=list/item=] in |sum|,
-        then [=convert a CSSUnitValue|converting=] it to |unit|.
+        from the sole [=list/item=] in |sum|.
+        If |item| is failure,
+            [=throw=] a {{TypeError}}.
+
+    4. Set |item| to the result of [=convert a CSSUnitValue|converting=] |item| to |unit|.
         If |item| is failure,
         [=throw=] a {{TypeError}}.
 
-    4. Return |item|.
+    5. Return |item|.
 </div>
 
 <div algorithm>
