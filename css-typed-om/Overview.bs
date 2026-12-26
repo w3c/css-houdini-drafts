@@ -3512,7 +3512,7 @@ interface CSSOKLCH : CSSColorValue {
 };
 </xmp>
 
-The {{CSSOKLCH}} class represents the CSS ''lch()'' function.
+The {{CSSOKLCH}} class represents the CSS ''oklch()'' function.
 
 <div algorithm="CSSOKLCH()">
     The <dfn constructor for=CSSOKLCH>CSSOKLCH(|l|, |c|, |h|, optional |alpha|)</dfn> constructor
