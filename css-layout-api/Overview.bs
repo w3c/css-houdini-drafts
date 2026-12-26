@@ -1986,6 +1986,9 @@ following steps:
                 If an exception is [=thrown=], let |box| fallback to the [=flow layout=] and abort all
                 these steps.
 
+            2. If |fragmentResult|'s {{FragmentResult/[[unique id]]}} is not equal to |context|'s
+                [=unique id=], let |box| fallback to the [=flow layout=] and abort all these steps.
+
         - Otherwise:
 
             1. Let |fragmentResultOptions| be the result of [=converted to an IDL value|converting=]
