@@ -677,7 +677,7 @@ called on a {{LayoutChild}} |this|, the user agent must perform the following st
         reject |p| with a "{{InvalidStateError}}" {{DOMException}}, and abort all these steps.
 
     5. If |context|'s [=layout API context/mode=] is <code>"intrinsic-sizes"</code>, reject |p| with
-        a "{{NotSupportedError}}" {{DOMException}}.
+        a "{{NotSupportedError}}" {{DOMException}}, and return |p|.
 
         Note: This is to ensure that inside a <code>intrinsicSizes</code> callback,
             {{LayoutChild/layoutNextFragment()}} cannot be called.
