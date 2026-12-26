@@ -2269,9 +2269,8 @@ registerLayout('block-like', class {
             // Position the fragment in a block like manner, centering it in the
             // inline direction.
             fragment.blockOffset = blockOffset;
-            fragment.inlineOffset = Math.max(
-                edges.inlineStart,
-                (availableInlineSize - fragment.inlineSize) / 2);
+            fragment.inlineOffset = edges.inlineStart + Math.max(
+                0, (availableInlineSize - fragment.inlineSize) / 2);
 
             blockOffset += fragment.blockSize;
         }
@@ -2340,7 +2339,7 @@ registerLayout('flex-distribution-like', class {
         }));
 
         // Position the fragments.
-        let inlineOffset = 0;
+        let inlineOffset = edges.inlineStart;
         let maxChildBlockSize = 0;
         for (let fragment of childFragments) {
             fragment.inlineOffset = inlineOffset;
