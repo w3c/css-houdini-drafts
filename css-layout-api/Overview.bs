@@ -1418,7 +1418,7 @@ As a result:
       containers do</a>. [[!CSS21]]
 
   - The {{LayoutFragment/inlineOffset}} and {{LayoutFragment/blockOffset}} represent the position of
-      the fragment before any positioning and transforms have occured.
+      the fragment before any positioning and transforms have occurred.
 
   - The [=static position=] of an absolutely-positioned child of a [=layout API container=] is set
       to the [=inline-start=], [=block-start=] padding edge of the [=layout API container=]. Auto
@@ -1542,7 +1542,7 @@ agent layout engine to perform layout work. It consists of:
 
 A <dfn>layout API context</dfn> is a [=struct=] which describes the information needed by the
 [=current layout=] to produce either a fragment or determine the intrinsic-sizes for a [=box=]. It
-consits of:
+consists of:
 
     - <dfn for="layout API context">work queue</dfn> which is a [=list=] of [=layout API work
         tasks=]. The user agent will alternate between processing these tasks, and running the
@@ -1697,13 +1697,13 @@ the user agent must perform the following steps:
     3. Let |breakTokenOptions| be |options|'s {{FragmentResultOptions/breakToken}}.
 
     4. [=list/For each=] |childFragment| in |options|'s {{FragmentResultOptions/childFragments}},
-        perform the following stubsteps:
+        perform the following substeps:
 
         1. If |childFragment|'s {{LayoutFragment/[[unique id]]}} internal slot is not equal to
             |uniqueId|, then [=throw=] a [=TypeError=], and abort all these steps.
 
     5. [=list/For each=] |childBreakToken| in |breakTokenOptions|'s
-        {{BreakTokenOptions/childBreakTokens}}, perform the following stubsteps:
+        {{BreakTokenOptions/childBreakTokens}}, perform the following substeps:
 
         1. If |childBreakToken|'s {{ChildBreakToken/[[unique id]]}} internal slot is not equal to
             |uniqueId|, then [=throw=] a [=TypeError=], and abort all these steps.
