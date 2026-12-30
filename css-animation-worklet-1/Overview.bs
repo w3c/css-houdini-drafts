@@ -530,7 +530,7 @@ Running Animators {#running-animators}
 --------------------------------------
 
 When the user agent wants to produce a new animation frame, if for any [=animator instance=] the
-associated [=frame requested flag=] is <b>true</b> then the the user agent <em>must</em>
+associated [=frame requested flag=] is <b>true</b> then the user agent <em>must</em>
 [=run animators=] for the current frame in all its associated global scopes.
 
 Note: The user agent is not required to run animations on every visual frame. It is legal to defer
@@ -890,7 +890,7 @@ In addition to the existing conditions on when the [=animation=] is considered [
 
 When a given worklet animation's [=play state=] changes from [=idle=] to [=finished=],
 [=running=], or [=paused=], run the procedure to
-[=associate animator instance of worklet animation=] given the worket animation as
+[=associate animator instance of worklet animation=] given the worklet animation as
 |workletAnimation|.
 
 When a given worklet animation's [=play state=] changes from [=finished=], [=running=] or
@@ -995,7 +995,7 @@ Worklet Group Effect {#worklet-group-effect}
 <em>This section is not normative.</em>
 
 
-[=Group effect=] is a type of [=animation effect=] that enbales multiple child animation
+[=Group effect=] is a type of [=animation effect=] that enables multiple child animation
 effects to be animated together as a group.
 
 {{WorkletGroupEffect}} is a type of [=group effect=] that allows its [=child effect's=]
