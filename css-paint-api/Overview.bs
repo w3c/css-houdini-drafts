@@ -537,7 +537,7 @@ with), given |snappedConcreteObjectSize| it <em>must</em> run the following step
             arguments.
         </div>
 
-    10. Let |workletGlobalScope| be a {{PaintWorkletGlobalScope}} from the the paint {{Worklet}}'s
+    10. Let |workletGlobalScope| be a {{PaintWorkletGlobalScope}} from the paint {{Worklet}}'s
         [=Worklet/global scopes=], following the rules defined in [[#global-scope-selection]].
 
         The user agent <em>may</em> also [=create a worklet global scope=] at this time, given the
