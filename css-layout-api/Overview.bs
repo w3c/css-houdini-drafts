@@ -1951,8 +1951,9 @@ following steps:
         If |internalBreakToken| is null, let |breakToken| be null.
 
     12. At this stage the user agent may re-use a [=fragment=] from a previous invocation if
-        |children|, |styleMap|, |layoutConstraints|, |breakToken| are equivalent to that previous
-        invocation. If so let the fragment output be that cached fragment and abort all these steps.
+        |children|, |edges|, |layoutConstraints|, |styleMap|, and |breakToken| are equivalent to
+        that previous invocation. If so let the fragment output be that cached fragment and abort
+        all these steps.
 
     13. Let |layoutFunction| be |definition|'s [=layout function=].
 
