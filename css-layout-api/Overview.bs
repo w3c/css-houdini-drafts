@@ -2004,7 +2004,7 @@ following steps:
 
         - The [=inline size=] set to |fragmentResult|'s {{FragmentResult/[[inline size]]}}.
 
-        - The [=block size=] set to |fragmentResult|'s {{FragmentResult/[[inline size]]}}.
+        - The [=block size=] set to |fragmentResult|'s {{FragmentResult/[[block size]]}}.
 
         - The child fragments set to |fragmentResult|'s {{FragmentResult/[[child fragments]]}}.
 
