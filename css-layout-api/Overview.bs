@@ -1173,14 +1173,14 @@ registerLayout('child-layout-constraints-example', class {
 
         // The call below gives the child an "available" space. It will try and
         // fit within this.
-        const fragment = children[0].layoutNextFragment({
+        const availableFragment = children[0].layoutNextFragment({
             availableInlineSize: 100,
             availableBlockSize: 200,
         });
 
         // The call below gives the child a "fixed" size, it will be forced to
         // this size ignoring any style set.
-        const fragment = children[0].layoutNextFragment({
+        const fixedFragment = children[0].layoutNextFragment({
             fixedInlineSize: 20,
             fixedBlockSize: 30,
         });
@@ -1301,7 +1301,7 @@ registerLayout('box-edges', class {
                          //  Could be 2 + 5 + 0 or 2 + 5 + 16 for example.
         edges.block; // 14 (2 + 5 + 5 + 2).
     }
-}
+});
 </pre>
 </div>
 
@@ -1654,7 +1654,7 @@ registerLayout('feature-detection', class {
       // Instead of returning the dictionary, we can just return this object.
       return result;
     }
-}
+});
 </pre>
 </div>
 
@@ -2257,7 +2257,6 @@ registerLayout('block-like', class {
         const availableBlockSize = constraints.fixedBlockSize ?
             constraints.fixedBlockSize - edges.block : null;
 
-        const childFragments = [];
         const childConstraints = { availableInlineSize, availableBlockSize };
 
         const childFragments = await Promise.all(children.map((child) => {
