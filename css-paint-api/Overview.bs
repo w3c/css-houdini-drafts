@@ -426,7 +426,7 @@ Note: The user agent can optionally defer drawing images which are outside the v
     If an author updates a style inside a <code>requestAnimationFrame</code>, e.g.
     <pre class='lang-javascript'>
         requestAnimationFrame(function() {
-            element.styleMap.set('--custom-prop-invalidates-paint', 42);
+            element.attributeStyleMap.set('--custom-prop-invalidates-paint', 42);
         });
     </pre>
     And the <code>element</code> is inside the visual viewport, the user agent is required to
@@ -932,13 +932,15 @@ h1 {
 
 <pre class='lang-javascript'>
 // heading-color.js
+const colorArray = ['red', 'green', 'blue'];
+
 registerPaint('heading-color', class {
     static get inputProperties() { return []; }
     paint(ctx, geom, properties) {
         // Select a color based on the width and height of the image.
         const width = geom.width;
         const height = geom.height;
-        const color = colorArray[(width * height) % colorArray.length];
+        const color = colorArray[Math.floor(width * height) % colorArray.length];
 
         // Draw just a solid image.
         ctx.fillStyle = color;
