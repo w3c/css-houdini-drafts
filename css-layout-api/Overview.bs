@@ -2423,14 +2423,15 @@ registerLayout('indent-lines', class {
             fragment.blockOffset = blockOffset;
             blockOffset += fragment.blockSize;
 
-            // Check if we have gone over the block fragmentation limit.
-            if (constraints.blockFragmentationType != 'none' &&
-                blockOffset > constraints.blockSize) {
-                break;
-            }
-
             if (fragment.breakToken) {
                 childBreakToken = fragment.breakToken;
+
+                // Check the limit once we have a token for the next fragment.
+                if (constraints.blockFragmentationType != 'none' &&
+                    constraints.blockFragmentationOffset !== null &&
+                    blockOffset >= constraints.blockFragmentationOffset) {
+                    break;
+                }
             } else {
                 // If a fragment doesn't have a break token, we move onto the
                 // next child.
