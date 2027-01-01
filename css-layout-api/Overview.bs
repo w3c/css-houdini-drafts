@@ -1002,8 +1002,8 @@ registerLayout('layout-constraints-example', class {
 
         // Calculate the available size.
         const availableInlineSize = constraints.fixedInlineSize - edges.inline;
-        const availableBlockSize = constraints.fixedBlockSize ?
-            constraints.fixedBlockSize - edges.inline : null;
+        const availableBlockSize = constraints.fixedBlockSize !== null ?
+            constraints.fixedBlockSize - edges.block : null;
 
         // Web developers should resolve any percentages against the percentage sizes.
         const value = constraints.percentageInlineSize * 0.5;
@@ -2254,7 +2254,7 @@ registerLayout('block-like', class {
     async layout(children, edges, constraints, styleMap) {
         // Determine our (inner) available size.
         const availableInlineSize = constraints.fixedInlineSize - edges.inline;
-        const availableBlockSize = constraints.fixedBlockSize ?
+        const availableBlockSize = constraints.fixedBlockSize !== null ?
             constraints.fixedBlockSize - edges.block : null;
 
         const childFragments = [];
@@ -2313,7 +2313,7 @@ registerLayout('flex-distribution-like', class {
         // Determine our (inner) available size.
         const availableInlineSize =
             constraints.fixedInlineSize - edges.inline;
-        const availableBlockSize = constraints.fixedBlockSize ?
+        const availableBlockSize = constraints.fixedBlockSize !== null ?
             constraints.fixedBlockSize - edges.block : null;
 
         const childConstraints = { availableInlineSize, availableBlockSize };
@@ -2380,7 +2380,7 @@ registerLayout('indent-lines', class {
         // Determine our (inner) available size.
         const availableInlineSize =
             constraints.fixedInlineSize - edges.inline;
-        const availableBlockSize = constraints.fixedBlockSize ?
+        const availableBlockSize = constraints.fixedBlockSize !== null ?
             constraints.fixedBlockSize - edges.block : null;
 
         // Detrermine the number of lines to indent, and the indent amount.
