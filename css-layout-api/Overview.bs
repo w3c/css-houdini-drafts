@@ -1809,26 +1809,26 @@ When the user agent wants to <dfn>invoke an intrinsic sizes callback</dfn> given
 
     3. Let |inputProperties| be |definition|'s [=layout definition/input properties=].
 
-    4. Let |children| be a new [=list=].
+    4. Let |context| be the result of [=create a layout API context=] given
+        <code>"intrinsic-sizes"</code>.
 
-    5. [=list/For each=] |childBox| in |childBoxes| perform the following substeps:
+    5. Let |children| be a new [=list=].
+
+    6. [=list/For each=] |childBox| in |childBoxes| perform the following substeps:
 
         1. Let |layoutChild| be the result of [=get a layout child=] given |workletGlobalScope|,
             |name|, |childBox|, and |context|'s [=unique id=].
 
         2. [=list/Append=] |layoutChild| to |children|.
 
-    6. Let |edges| be a new {{LayoutEdges}} populated with the [=computed value=] for all the [=box
+    7. Let |edges| be a new {{LayoutEdges}} populated with the [=computed value=] for all the [=box
         model edges=] for |box|.
 
-    7. Let |styleMap| be the result of [=get a style map=] given |box|, and |inputProperties|.
+    8. Let |styleMap| be the result of [=get a style map=] given |box|, and |inputProperties|.
 
-    8. At this stage the user agent may re-use the [=intrinsic sizes=] from a previous invocation if
+    9. At this stage the user agent may re-use the [=intrinsic sizes=] from a previous invocation if
         |children|, |edges|, and |styleMap| are equivalent to that previous invocation. If so let
         the intrinsic sizes the cached intrinsic sizes and abort all these steps.
-
-    9. Let |context| be the result of [=create a layout API context=] given
-        <code>"intrinsic-sizes"</code>.
 
     10. Let |intrinsicSizesFunction| be |definition|'s [=intrinsic sizes function=].
 
