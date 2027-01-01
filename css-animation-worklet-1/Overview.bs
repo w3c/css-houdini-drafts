@@ -272,7 +272,7 @@ An <dfn>animator definition</dfn> is a [=struct=] which describes the author def
 animation logic. It consists of:
 
  -  : <dfn>animator name</dfn>
-    :: A <<ident>>#.
+    :: An <<ident>>.
 
  -  : <dfn>class constructor</dfn>
     :: A {{AnimatorInstanceConstructor}} [=callback function=] type.
