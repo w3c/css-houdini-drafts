@@ -498,7 +498,7 @@ interface LayoutChild {
     readonly attribute StylePropertyMapReadOnly styleMap;
 
     Promise&lt;IntrinsicSizes> intrinsicSizes();
-    Promise&lt;LayoutFragment> layoutNextFragment(LayoutConstraintsOptions constraints, ChildBreakToken breakToken);
+    Promise&lt;LayoutFragment> layoutNextFragment(optional LayoutConstraintsOptions constraints = {}, optional ChildBreakToken? breakToken = null);
 };
 </pre>
 
@@ -673,7 +673,7 @@ called on a {{LayoutChild}} |this|, the user agent must perform the following st
         Note: This is to ensure that only {{LayoutChild}}ren passed in as arguments to either the
             layout or intrinsicSizes method are used.
 
-    4. If |breakToken|'s {{ChildBreakToken/[[unique id]]}} is not equal to |context|'s [=unique id=],
+    4. If |breakToken| is not null and |breakToken|'s {{ChildBreakToken/[[unique id]]}} is not equal to |context|'s [=unique id=],
         reject |p| with a "{{InvalidStateError}}" {{DOMException}}, and abort all these steps.
 
     5. If |context|'s [=layout API context/mode=] is <code>"intrinsic-sizes"</code>, reject |p| with
@@ -1533,7 +1533,7 @@ agent layout engine to perform layout work. It consists of:
 
      - <dfn for="layout api work task">layout child</dfn> a {{LayoutChild}}.
 
-     - <dfn for="layout api work task">child break token</dfn> a {{ChildBreakToken}}.
+     - <dfn for="layout api work task">child break token</dfn> a {{ChildBreakToken}} or null.
 
      - <dfn for="layout api work task">task type</dfn> which is either <code>"layout"</code>, or
          <code>"intrinsic-sizes"</code>
