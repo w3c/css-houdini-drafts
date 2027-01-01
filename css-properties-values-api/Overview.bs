@@ -742,7 +742,7 @@ partial namespace CSS {
 };
 </pre>
 
-Additional, the {{Document}} object gains a new <dfn attribute for=Window>\[[registeredPropertySet]]</dfn> private slot,
+Additionally, the {{Document}} object gains a new <dfn attribute for=Document oldids="dom-window-registeredpropertyset-slot">\[[registeredPropertySet]]</dfn> private slot,
 which is a set of records that describe registered custom properties.
 
 The {{registerProperty()}} Function {#the-registerproperty-function}
