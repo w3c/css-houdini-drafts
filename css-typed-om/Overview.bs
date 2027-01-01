@@ -3662,7 +3662,7 @@ for both specified and computed values.
         [=reify an identifier=] from the value
         and return the result.
 
-    2. If the value is <css>baseline</css> or <css>first baseline,</css>,
+    2. If the value is <css>baseline</css> or <css>first baseline</css>,
         [=reify an identifier=] "baseline"
         and return the result.
 
@@ -3680,7 +3680,7 @@ for both specified and computed values.
         [=reify an identifier=] from the value
         and return the result.
 
-    2. If the value is <css>baseline</css> or <css>first baseline,</css>,
+    2. If the value is <css>baseline</css> or <css>first baseline</css>,
         [=reify an identifier=] "baseline"
         and return the result.
 
