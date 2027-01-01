@@ -257,7 +257,7 @@ constructor.
             state() {
               // The returned object should be serializable using structured clonable algorithm.
               return {
-                velocity: this.currentVelocity;
+                velocity: this.currentVelocity
               }
             }
         }
@@ -1190,13 +1190,13 @@ registerAnimator('twitter-header', class HeaderAnimator {
       this.acceleration = this.velocity - this.prevVelocity;
     }
     this.prevScroll = scroll;
-    this.prevVelocity = velocity;
+    this.prevVelocity = this.velocity;
 
 
     // Drive the output group effect by setting its children local times individually.
     effect.children[0].localTime = scroll;
 
-    effect.children[1].localTime = curve(velocity, acceleration, scroll);
+    effect.children[1].localTime = curve(scroll, this.velocity, this.acceleration);
   }
 
   state() {
@@ -1204,16 +1204,16 @@ registerAnimator('twitter-header', class HeaderAnimator {
     // and will be passed to constructor to help animator restore its state after migration to the
     // new scope.
     return {
-      this.velocity,
-      this.acceleration
+      velocity: this.velocity,
+      acceleration: this.acceleration
     }
   }
 
 });
 
-curve(scroll, velocity, acceleration) {
+function curve(scroll, velocity, acceleration) {
 
- return /* compute an return a physical movement curve based on scroll position, and per frame
+ return /* compute and return a physical movement curve based on scroll position, and per frame
            velocity and acceleration. */ ;
 }
 
