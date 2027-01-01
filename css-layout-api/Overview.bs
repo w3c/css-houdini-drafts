@@ -1941,7 +1941,7 @@ following steps:
         model edges=] for |box|.
 
     9. Let |layoutConstraints| be the result of [=create a layout constraints object=] given
-        |internalLayoutConstraints|, |box|, and |sizingMode|.
+        |sizingMode|, |box|, and |internalLayoutConstraints|.
 
     10. Let |styleMap| be the result of [=get a style map=] given |box|, and |inputProperties|.
 
@@ -1967,7 +1967,8 @@ following steps:
 
         - Then:
 
-            1. Let |fragmentResultValue| be the result of [=run a work queue=] given |value|.
+            1. Let |fragmentResultValue| be the result of [=run a work queue=] given |value|, and
+                |context|'s [=work queue=].
 
                 If [=run a work queue=] returns failure, let the |box| fallback to the [=flow
                 layout=] and abort all these steps.
@@ -1995,7 +1996,7 @@ following steps:
                 all these steps.
 
             2. Let |fragmentResult| be the result of [=construct a fragment result=] given
-                |fragmentResultOptions|.
+                |context|, and |fragmentResultOptions|.
 
                 If an exception is [=thrown=], let |box| fallback to the [=flow layout=] and abort
                 all these steps.
