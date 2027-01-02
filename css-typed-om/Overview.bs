@@ -6373,7 +6373,7 @@ April 2018 Working Draft</a></h3>
 * Used partial interface mixin ElementCSSInlineStyle (<a href="https://github.com/w3c/css-houdini-drafts/pull/853">#853</a>)
 * Used the correct name from WebIDL for indexed property getter.
 * Exported a number of terms for use in other specifications
-* Droped CSSPositionValue from this level.
+* Dropped CSSPositionValue from this level.
 * Added CSSMathClamp for the "clamp()"" function.
 * Made the "match a grammar" algorithm a little more precise.
 * Reifying computed numeric values uses the canonical unit. (<a href="https://github.com/w3c/css-houdini-drafts/issues/725">#725</a>)
