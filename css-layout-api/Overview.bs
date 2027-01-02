@@ -1095,25 +1095,25 @@ Note: The [=translate a LayoutConstraintsOptions to internal constraints=] descr
 When the user agent wants to <dfn>translate a LayoutConstraintsOptions to internal constraints</dfn>
 given |options|, it <em>must</em> run the following steps:
 
-    1. Let the [=available space=] in the inline direction (with respect to the [=current layout=],
+    1. Let the [=available space=] in the inline direction (with respect to the [=current layout=])
         be the result of:
 
         - If |options|' {{LayoutConstraintsOptions/availableInlineSize}} is not null, and
             {{LayoutConstraintsOptions/availableInlineSize}} is greater than zero, let the result be
             {{LayoutConstraintsOptions/availableInlineSize}}.
 
-        - Otherwhise, let the result be zero.
+        - Otherwise, let the result be zero.
 
-    2. Let the [=available space=] in the block direction (with respect to the [=current layout=]),
+    2. Let the [=available space=] in the block direction (with respect to the [=current layout=])
         be the result of:
 
         - If |options|' {{LayoutConstraintsOptions/availableBlockSize}} is not null, and
             {{LayoutConstraintsOptions/availableBlockSize}} is greater than zero, let the result be
             {{LayoutConstraintsOptions/availableBlockSize}}.
 
-        - Otherwhise, let the result be zero.
+        - Otherwise, let the result be zero.
 
-    3. Let the override size in the inline direction (with respect to the [=current layout=], be the
+    3. Let the override size in the inline direction (with respect to the [=current layout=]) be the
         result of:
 
         - Let the result be |options|' {{LayoutConstraintsOptions/fixedInlineSize}}.
@@ -1121,7 +1121,7 @@ given |options|, it <em>must</em> run the following steps:
         Note: If the {{LayoutConstraintsOptions/fixedInlineSize}} is null, no override size is
             applied.
 
-    4. Let the override size in the block direction (with respect to the [=current layout=], be the
+    4. Let the override size in the block direction (with respect to the [=current layout=]) be the
         result of:
 
         - Let the result be |options|' {{LayoutConstraintsOptions/fixedBlockSize}}.
@@ -1129,8 +1129,8 @@ given |options|, it <em>must</em> run the following steps:
         Note: If the {{LayoutConstraintsOptions/fixedBlockSize}} is null, no override size is
             applied.
 
-    5. Let the percentage resultion size in the inline direction (with respect to the [=current
-        layout=], be the result of:
+    5. Let the percentage resolution size in the inline direction (with respect to the [=current
+        layout=]) be the result of:
 
         - If |options|' {{LayoutConstraintsOptions/percentageInlineSize}} is not null, and
             {{LayoutConstraintsOptions/percentageInlineSize}} is greater than zero, let the result
@@ -1140,10 +1140,10 @@ given |options|, it <em>must</em> run the following steps:
             {{LayoutConstraintsOptions/availableInlineSize}} is greater than zero, let the result be
             {{LayoutConstraintsOptions/availableInlineSize}}.
 
-        - Otherwhise, let the result be zero.
+        - Otherwise, let the result be zero.
 
-    6. Let the percentage resultion size in the block direction (with respect to the [=current
-        layout=], be the result of:
+    6. Let the percentage resolution size in the block direction (with respect to the [=current
+        layout=]) be the result of:
 
         - If |options|' {{LayoutConstraintsOptions/percentageBlockSize}} is not null, and
             {{LayoutConstraintsOptions/percentageBlockSize}} is greater than zero, let the result
@@ -1153,9 +1153,9 @@ given |options|, it <em>must</em> run the following steps:
             {{LayoutConstraintsOptions/availableBlockSize}} is greater than zero, let the result be
             {{LayoutConstraintsOptions/availableBlockSize}}.
 
-        - Otherwhise, let the result be zero.
+        - Otherwise, let the result be zero.
 
-    7. If the [=child layout=] is a [=layout API container=], then let the store the data (passed by
+    7. If the [=child layout=] is a [=layout API container=], then let the stored data (passed by
         {{LayoutConstraints/data}}) be the result of:
 
         - Invoking [=StructuredSerializeForStorage=] on |options|'
@@ -2383,7 +2383,7 @@ registerLayout('indent-lines', class {
         const availableBlockSize = constraints.fixedBlockSize ?
             constraints.fixedBlockSize - edges.block : null;
 
-        // Detrermine the number of lines to indent, and the indent amount.
+        // Determine the number of lines to indent, and the indent amount.
         const indent = resolveLength(constraints, styleMap.get('--indent'));
         let lines = styleMap.get('--indent-lines').value;
 
