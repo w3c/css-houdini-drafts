@@ -61,7 +61,7 @@ spec:cssom-1;
         text: origin-clean flag; for: CSSStyleSheet
         text: CSS declaration block
         text: declarations; for: CSSStyleDeclaration
-spec:css-align-3; type:property; text:column-gap
+spec:css-gaps-1; type:property; text:column-gap
 spec:css-borders-4;
     type:property;
         text:border;
