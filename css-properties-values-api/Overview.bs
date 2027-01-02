@@ -42,7 +42,7 @@ spec:css-values-4;
 		text:cap
 	type:dfn
 		text:identifier
-spec:cssom-1; type:interface; text:CSS
+spec:cssom-1; type:namespace; text:CSS
 spec:dom;
 	type:interface; text:Document
 	type:dfn; text:shadow tree
