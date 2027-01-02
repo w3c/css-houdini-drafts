@@ -144,10 +144,10 @@ A <dfn>document paint definition</dfn> is a [=struct=] which describes the infor
 needed by the [=document=] about the author defined <<image>> function (which can be referenced
 by the paint function). It consists of:
 
- - A <dfn for="document paint definition">input properties</dfn> which is a [=list=] of
+ - <dfn for="document paint definition">input properties</dfn> which is a [=list=] of
     <code>DOMStrings</code>.
 
- - A <dfn for="document paint definition">input argument syntaxes</dfn> which is a [=list=] of
+ - <dfn for="document paint definition">input argument syntaxes</dfn> which is a [=list=] of
     [=syntax definitions=].
 
  - A <dfn for="document paint definition">PaintRenderingContext2DSettings object</dfn>.
@@ -195,7 +195,7 @@ called, the user agent <em>must</em> run the following steps:
     Note: The list of CSS properties may contain shorthands.
 
     Note: In order for a paint image class to be forwards compatible, the list of CSS properties can
-        also contains currently invalid properties for the user agent. For example
+        also contain currently invalid properties for the user agent. For example
         <code>margin-bikeshed-property</code>.
 
     8. Let |inputArguments| be an empty <code>sequence&lt;DOMString></code>.
