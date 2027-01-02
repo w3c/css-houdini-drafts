@@ -534,7 +534,7 @@ associated [=frame requested flag=] is <b>true</b> then the user agent <em>must<
 [=run animators=] for the current frame in all its associated global scopes.
 
 Note: The user agent is not required to run animations on every visual frame. It is legal to defer
-      generating an animation frame until a later frame. This allow the user agent to
+      generating an animation frame until a later frame. This allows the user agent to
       provide a different service level according to their policy.
 
 <div algorithm="run-animators">
@@ -685,7 +685,7 @@ animation's output.
   - : <dfn>animation animator name</dfn>
     :: A string that identifies its [=animator definition=].
   - : <dfn>serialized options</dfn>
-    :: A serializable options object that is used whe constructing a new animator instance.
+    :: A serializable options object that is used when constructing a new animator instance.
   - : <dfn>corresponding animator instance</dfn>
     :: A [=Animator Instance=].
 
@@ -731,7 +731,7 @@ Creates a new {{WorkletAnimation}} object using the following procedure:
 
     1. Let |documentAnimatorDefinitions| be the associated [=document's=] <a>document animator definitions</a> [=map=].
 
-    2. If |documentAnimatorDefinitions|[|animatorName|] does not [=map/exists=], [=throw=] an
+    2. If |documentAnimatorDefinitions|[|animatorName|] does not [=map/exists|exist=], [=throw=] a
         [=TypeError=] and abort the following steps.
 
     3. If |documentAnimatorDefinitions|[|animatorName|] is <code>"invalid"</code>, [=throw=] an
