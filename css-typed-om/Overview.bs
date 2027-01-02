@@ -296,7 +296,7 @@ and return the result.
             then the value is recorded as "unset", to avoid having to reparse every style sheet when a custom property is registered.
 
             Conversely, when a custom property is modified via the JavaScript API,
-            any parse errors are propagated to the progamming environment via a {{TypeError}}.
+            any parse errors are propagated to the programming environment via a {{TypeError}}.
             This allows more immediate feedback of errors to developers.
         </div>
 
