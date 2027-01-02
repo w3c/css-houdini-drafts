@@ -372,7 +372,7 @@ Whenever <code>"currentColor"</code> is used as a color in the {{PaintRenderingC
 is treated as opaque black.
 
 <div class=example>
-    The code below will produce a solid black rectange.
+    The code below will produce a solid black rectangle.
     <pre class=lang-javascript>
         registerPaint('currentcolor', class {
             paint(ctx, size) {
