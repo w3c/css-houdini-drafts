@@ -417,16 +417,16 @@ with a <<length>> or <<length-percentage>> syntax component:
 * If the property contains any of the following units:
 	''em'', ''ex'', ''cap'', ''ch'', ''ic'', ''lh'';
 	then add an edge between the property
-	and the ''font-size'' of the current element.
+	and the 'font-size' of the current element.
 * If the property contains the ''lh'' unit,
 	add an edge between the property
-	and the ''line-height'' of the current element.
+	and the 'line-height' of the current element.
 * If the property contains any of the following units: ''rem'', ''rlh'';
 	then add an edge between the property
-	and the 'font-size'' of the root element.
+	and the 'font-size' of the root element.
 * If the property contains the ''rlh'' unit,
 	add an edge between the property
-	and the 'line-height'' of the root element.
+	and the 'line-height' of the root element.
 
 <div class='example'>
 	For example, given this registration:
